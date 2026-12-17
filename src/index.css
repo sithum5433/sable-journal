@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-hand: 'Caveat', cursive;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #1c090d;
+    color: #2a1b18;
+    overscroll-behavior: none;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-handwriting {
+  font-family: var(--font-hand);
+}
+
+/* Subtle organic paper grain */
+.paper-texture {
+  background-color: #f6f0e6;
+  background-image:
+    radial-gradient(rgba(82, 28, 39, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(42, 27, 24, 0.025) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.paper-lined {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(130, 95, 85, 0.14) 32px
+  );
+}
+
+.paper-dotted {
+  background-image: radial-gradient(rgba(95, 65, 58, 0.2) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(130, 95, 85, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(130, 95, 85, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Book page spine & stacked page edges */
+.book-page-shadow {
+  box-shadow:
+    -14px 0 32px -12px rgba(15, 4, 6, 0.45),
+    12px 16px 36px -10px rgba(15, 4, 6, 0.28),
+    inset 18px 0 28px -22px rgba(82, 28, 39, 0.16);
+}
+
+.stacked-page-edge {
+  box-shadow:
+    4px 0 0 -1px #ebe3d5,
+    5px 0 0 -1px rgba(42, 27, 24, 0.08),
+    8px 0 0 -2px #e3d9c8,
+    9px 0 0 -2px rgba(42, 27, 24, 0.08);
+}
+
+/* 3D Book perspective */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.book-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.book-3d:hover {
+  transform: rotateY(-14deg) rotateX(4deg) translateY(-6px) scale(1.02);
+}
+
+/* Stylus / Touch canvas palm rejection helper */
+.stylus-surface {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stylus-pen-only {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 78, 78, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 78, 78, 0.45);
+}
